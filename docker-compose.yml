@@ -1,0 +1,18 @@
+services:
+        gptoss-rl:
+               build:
+                       context: .
+               image: frt/gptoss-rl
+               container_name: gptoss-rl
+               shm_size: '128g'
+               mem_limit: '110g'
+               ports:
+                       - 28080:8888
+               volumes:
+                       - ./src:/mnt
+               deploy:
+                       resources:
+                               reservations:
+                                     devices:
+                                       - count: all
+                                         capabilities: [gpu]
